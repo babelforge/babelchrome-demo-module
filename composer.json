@@ -1,0 +1,39 @@
+{
+    "name": "babelforge/babelchrome-demo-module",
+    "description": "BabelChrome demo module for validating module routes, assets, and packaging.",
+    "type": "library",
+    "license": "MIT",
+    "autoload": {
+        "psr-4": {
+            "BabelForge\\BabelChromeDemoModule\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "BabelForge\\BabelChromeDemoModule\\Tests\\": "tests/",
+            "BabelForge\\BabelChrome\\LocalViewer\\": "tests/LocalViewer/"
+        }
+    },
+    "require": {
+        "php": ">=8.4",
+        "symfony/http-foundation": "^7.3"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.95",
+        "phpstan/phpstan": "^2.1",
+        "phpstan/phpstan-deprecation-rules": "^2.0",
+        "phpstan/phpstan-strict-rules": "^2.0",
+        "phpunit/phpunit": "^12.5"
+    },
+    "scripts": {
+        "cs": "php-cs-fixer fix --dry-run --diff",
+        "cs-fix": "php-cs-fixer fix",
+        "test": "phpunit",
+        "analyse": "phpstan analyse --memory-limit=512M",
+        "qa": [
+            "@cs",
+            "@analyse",
+            "@test"
+        ]
+    }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "babelforge.demo-module",
+  "name": "Demo Module",
+  "version": "1.0.0",
+  "requirements": {
+    "php": ">=8.4"
+  },
+  "description": "A small installable PHP module used to validate BabelChrome module packaging and routing.",
+  "type": "tool",
+  "enabled": true,
+  "runtime": {
+    "type": "web",
+    "entrypoint": "public/index.php"
+  },
+  "entrypoint": "public/index.php",
+  "routes": [
+    {
+      "scheme": "babelchrome",
+      "host": "demo",
+      "handler": "index"
+    }
+  ],
+  "fileTypes": [],
+  "hooks": [
+    "settings.section.register"
+  ],
+  "permissions": [
+    "serve-assets"
+  ],
+  "menuItems": [
+    {
+      "id": "demo.open",
+      "label": "Open Demo Module",
+      "hook": "settings.section.register",
+      "route": "babelchrome://demo",
+      "contexts": [
+        "settings.modules"
+      ]
+    }
+  ],
+  "badge": {
+    "text": "DEMO",
+    "textColor": "#ffffff",
+    "backgroundColor": "#8250df"
+  },
+  "settings": {
+    "route": "babelchrome://modules"
+  }
+}
